@@ -157,6 +157,9 @@ The following table lists the configurable parameters of the kubevirt-manager ch
 | Parameter | Description | Default |
 |-----------|-------------|---------|
 | `authentication.oauth2.enabled` | Enable OAuth2 authentication | `false` |
+| `authentication.oauth2.provider` | oauth2-proxy provider name (`oidc` or `github`) | `oidc` |
+| `authentication.oauth2.githubOrg` | Comma-separated GitHub orgs allowed to log in (`provider: github`) | `""` |
+| `authentication.oauth2.githubTeam` | Comma-separated GitHub teams allowed to log in (`provider: github`) | `""` |
 | `authentication.oauth2.clientId` | OAuth2 client ID | `""` |
 | `authentication.oauth2.clientSecret` | OAuth2 client secret | `""` |
 | `authentication.oauth2.redirectUrl` | OAuth2 redirect URL | `""` |

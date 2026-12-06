@@ -115,6 +115,20 @@ authentication:
   # -- Enable OAuth2 authentication
   oauth2:
     enabled: false
+    # -- oauth2-proxy provider name. "oidc" (default) keeps the historical
+    #     behavior; "github" selects oauth2-proxy's native GitHub user-login
+    #     provider and takes the allow-list from githubOrg / githubTeam
+    #     below (GitHub user login needs that native provider; it cannot be
+    #     expressed via issuerUrl alone).
+    provider: oidc
+    # -- Comma-separated GitHub orgs allowed to log in (oauth2-proxy
+    #     github_org; only used with provider: github; leave empty to
+    #     allow any authenticated GitHub user)
+    githubOrg: ""
+    # -- Comma-separated GitHub teams allowed to log in (oauth2-proxy
+    #     github_team; only used with provider: github; leave empty to
+    #     allow any authenticated GitHub user)
+    githubTeam: ""
     # -- OAuth2 client ID
     clientId: ""
     # -- OAuth2 client secret

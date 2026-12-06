@@ -21,8 +21,15 @@ data:
     {{- if .Values.authentication.oauth2.issuerUrl }}
     oidc_issuer_url="{{ .Values.authentication.oauth2.issuerUrl }}"
     {{- end }}
-    provider="oidc"
-    provider_display_name="OIDC"
+    {{- $provider := .Values.authentication.oauth2.provider | default "oidc" }}
+    provider="{{ $provider }}"
+    provider_display_name="{{ $provider | upper }}"
+    {{- with .Values.authentication.oauth2.githubOrg }}
+    github_org="{{ . }}"
+    {{- end }}
+    {{- with .Values.authentication.oauth2.githubTeam }}
+    github_team="{{ . }}"
+    {{- end }}
     ssl_insecure_skip_verify="true"
     code_challenge_method="S256"
 {{- end }}
